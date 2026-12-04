@@ -45,7 +45,7 @@ Measure the execution time of matrix multiplication using the cuBLAS library wit
 Experiment with varying block sizes (e.g., 16, 32, 64 threads per block) and analyze their effect on execution time.
 Compare the performance of the GPU-based matrix multiplication using cuBLAS with a standard CPU-based matrix multiplication implementation.
 # PROGRAM:
-```py
+```c++
 cuda_code = r"""
 #include <stdio.h>
 #include <stdlib.h>
@@ -195,10 +195,10 @@ with open("matrix_multiplication.cu", "w") as file:
 # RESULT:
 
 # RESULT:
-Matrix multiplication was successfully implemented on the GPU using the cuBLAS library in CUDA C and verified against the CPU baseline for all sizes.
+Matrix multiplication was successfully implemented on the GPU using the cuBLAS library (`cublasSgemm`) in CUDA C and verified against the CPU baseline (`relative_error <= 1e-4`) across all tested dimensions.
 
-* **256 × 256:** CPU took **0.080824 s** vs. GPU **19.257313 ms** (~4.2× speedup, including initial kernel warm-up).
+* **256 × 256:** CPU took **0.080824 s** vs. GPU **19.257313 ms** (~4.2× speedup). The relatively higher GPU time on this first run reflects initial cuBLAS context and kernel warm-up overhead.
 * **512 × 512:** CPU took **0.853176 s** vs. GPU **0.246464 ms** (~3,462× speedup).
 * **1024 × 1024:** CPU took **12.186054 s** vs. GPU **0.938272 ms** (~12,988× speedup).
 
-GPU acceleration via cuBLAS significantly reduces execution time over sequential CPU computation, with performance gains scaling sharply on larger matrices.
+**Performance Analysis:** While sequential CPU execution time grows cubically ($O(N^3)$) with matrix size, cuBLAS leverages thousands of parallel CUDA cores alongside shared-memory tiling and optimized global memory coalescing. As a result, GPU execution time remains under 1 ms even at 1024 × 1024, demonstrating massive scalability for compute-intensive linear algebra workloads.
