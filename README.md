@@ -193,8 +193,6 @@ with open("matrix_multiplication.cu", "w") as file:
 
 
 # RESULT:
-
-# RESULT:
 Matrix multiplication was successfully implemented on the GPU using the cuBLAS library (`cublasSgemm`) in CUDA C and verified against the CPU baseline (`relative_error <= 1e-4`) across all tested dimensions.
 
 * **256 × 256:** CPU took **0.080824 s** vs. GPU **19.257313 ms** (~4.2× speedup). The relatively higher GPU time on this first run reflects initial cuBLAS context and kernel warm-up overhead.
